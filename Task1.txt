@@ -1,0 +1,36 @@
+Visited Order: A, C, B, E, G, F, D
+
+Detailed Trace:
+dfs(A)
+  check C
+  dfs(C)
+    check A (marked)
+    check B
+    dfs(B)
+      check A (marked)
+      check C (marked)
+      check E
+      dfs(E)
+        check G
+        dfs(G)
+          check F
+          dfs(F)
+            check G (marked)
+            check E (marked)
+          F done
+          check B (marked)
+        G done
+        check F (marked)
+        check B (marked)
+      E done
+      check G (marked)
+    B done
+    check D
+    dfs(D)
+      check C (marked)
+      check A (marked)
+    D done
+  C done
+  check B (marked)
+  check D (marked)
+A done

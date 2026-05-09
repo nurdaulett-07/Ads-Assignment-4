@@ -1,0 +1,32 @@
+Visited Order: A, C, B, D, E, G, F
+
+Detailed Trace:
+Initialize: Queue = [A], Marked = {A}
+
+Remove A:
+  check C -> Marked. Queue = [C], edgeTo[C] = A
+  check B -> Marked. Queue = [C, B], edgeTo[B] = A
+  check D -> Marked. Queue = [C, B, D], edgeTo[D] = A
+Remove C:
+  check A -> already marked
+  check B -> already marked
+  check D -> already marked
+Remove B:
+  check A -> already marked
+  check C -> already marked
+  check E -> Marked. Queue = [D, E], edgeTo[E] = B
+  check G -> Marked. Queue = [D, E, G], edgeTo[G] = B
+Remove D:
+  check C -> already marked
+  check A -> already marked
+Remove E:
+  check G -> already marked
+  check F -> Marked. Queue = [G, F], edgeTo[F] = E
+  check B -> already marked
+Remove G:
+  check F -> already marked
+  check B -> already marked
+Remove F:
+  check G -> already marked
+  check E -> already marked
+Queue is empty.

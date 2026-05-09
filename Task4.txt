@@ -1,0 +1,34 @@
+Shortest Path: Edinburgh -> Stirling -> Perth -> Dundee
+Total Distance: 150
+
+Detailed Trace (Dijkstra's Algorithm):
+
+Initialization:
+distTo[Edinburgh] = 0, all other distTo[] = Infinity
+Priority Queue (PQ) = [(0, Edinburgh)]
+
+Step 1:
+Remove Edinburgh (0) from PQ.
+Relax edge Edinburgh->Glasgow (70): distTo[Glasgow] = 70. Add to PQ.
+Relax edge Edinburgh->Stirling (50): distTo[Stirling] = 50. Add to PQ.
+Relax edge Edinburgh->Perth (100): distTo[Perth] = 100. Add to PQ.
+PQ = [(50, Stirling), (70, Glasgow), (100, Perth)]
+
+Step 2:
+Remove Stirling (50) from PQ.
+Relax edge Stirling->Glasgow (50): 50 + 50 = 100. (100 > 70, no update)
+Relax edge Stirling->Perth (40): 50 + 40 = 90. (90 < 100, update distTo[Perth] = 90). Add to PQ.
+PQ = [(70, Glasgow), (90, Perth)]
+
+Step 3:
+Remove Glasgow (70) from PQ.
+Relax edge Glasgow->Stirling (50): 70 + 50 = 120. (120 > 50, no update)
+PQ = [(90, Perth)]
+
+Step 4:
+Remove Perth (90) from PQ.
+Relax edge Perth->Dundee (60): 90 + 60 = 150. (Update distTo[Dundee] = 150). Add to PQ.
+PQ = [(150, Dundee)]
+
+Step 5:
+Remove Dundee (150) from PQ. Destination reached.
